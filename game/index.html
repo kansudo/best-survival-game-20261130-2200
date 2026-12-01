@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Emberfall Vale — an original top-down survival game: gather by day, keep the fire lit by night.">
+<link rel="icon" href="data:,">
+<title>Emberfall Vale — a survival game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #1c2b1a;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+  }
+  #wrap {
+    /* Fit the whole game, footer included, inside the window so the
+       HUD at the bottom is never below the fold on a short viewport. */
+    width: min(1280px, 100vw, calc((100vh - 46px) * 1280 / 720));
+    max-width: 100vw;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: auto;
+    background: #2c4a33;
+    cursor: crosshair;
+  }
+  #foot {
+    color: #c9bd9a;
+    font-size: 13px;
+    padding: 8px 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="foot">
+    <span>Emberfall Vale — gather by day, keep the fire lit by night.</span>
+    <span>WASD move · mouse gather · E eat · T torch · C campfire · B fence · K recipes</span>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
